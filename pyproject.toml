@@ -1,0 +1,27 @@
+[project]
+name = "datatalks-faq-agent"
+version = "0.1.0"
+description = "A conversational agent that answers questions about the DataTalksClub courses from the community FAQ"
+readme = "README.md"
+authors = [
+    { name = "Tousif Akhand", email = "tousifakhand10@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "gitsource>=0.0.5",
+    "minsearch>=0.2.0",
+    "pydantic-ai-slim[google]>=2.85.0",
+    "python-dotenv>=1.2.5",
+    "streamlit>=1.69.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
