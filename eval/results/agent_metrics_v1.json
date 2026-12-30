@@ -1,0 +1,15 @@
+{
+  "good": 0.96,
+  "tool_called": 1.0,
+  "cited_expected_source": 0.78,
+  "answer_relevant": 1.0,
+  "answer_correct": 0.98,
+  "answer_grounded": 0.98,
+  "answer_has_sources": 0.96,
+  "answer_clear": 1.0,
+  "avg_searches": 1.22,
+  "questions": 50,
+  "prompt": "v1",
+  "model": "google:gemini-3.5-flash-lite",
+  "judge_model": "google:gemini-3.1-flash-lite"
+}

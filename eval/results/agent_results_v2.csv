@@ -1,0 +1,662 @@
+id,question,tool_called,num_searches,cited_expected_source,answer_relevant,answer_correct,answer_grounded,answer_has_sources,answer_clear,good,reasoning,answer
+84eaad3372,"Hey everyone, I'm getting a permission denied error whenever I try to run pipenv in my environment. Has anyone run into this and know how to fix it?",True,1,True,True,True,True,True,True,True,The answer accurately reflects the provided reference and includes the required source link in the requested format. It is concise and addresses the student's question directly.,"This issue is usually due to the `pythonfinder` module in pipenv. 
+
+The solution is to manually change the scripts as described here: [python_finder_fix](https://github.com/sarugaku/pythonfinder/pull/120/files)
+
+Sources:
+- [Permission Denied using Pipenv](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-4/012_84eaad3372_permission-denied-using-pipenv.md)"
+7fa4e026d6,How can I get rid of spaces in my PySpark column names?,True,1,True,True,True,True,True,True,True,"The assistant correctly identified the solution from the reference and provided a clear, code-based answer with the appropriate source link.","You can remove spaces from your PySpark column names by using a list comprehension with `select`, `col`, and `.alias()`:
+
+```python
+df_finalx = df_finalw.select([col(x).alias(x.replace("" "", """")) for x in df_finalw.columns])
+```
+
+Sources:
+- [Remove white spaces from column names in Pyspark](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-6/010_7fa4e026d6_remove-white-spaces-from-column-names-in-pyspark.md)"
+186389973c,"I'm getting a 'Connection in use' error for port 5000 when trying to run MLflow, how can I fix this?",True,1,True,True,True,True,True,True,True,"The assistant provided a correct, clear, and well-structured answer based on the provided reference, including practical commands and a source link.","To fix the 'Connection in use' error for port 5000, you can either stop the process currently using port 5000 or run MLflow on a different port.
+
+### Option 1: Stop the process using port 5000
+
+* **Kill all processes using port 5000 (Linux/Mac):**
+  ```bash
+  sudo fuser -k 5000/tcp
+  ```
+
+* **Using Terminal on Mac:**
+  1. Find the process:
+     ```bash
+     ps -A | grep gunicorn
+     ```
+  2. Kill it using the process ID (e.g., `13580`):
+     ```bash
+     kill 13580
+     ```
+
+### Option 2: Run MLflow on a different port (e.g., 5001)
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001
+```
+
+Sources:
+- [Connection in use: ('127.0.0.1', 5000)](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-2/004_186389973c_connection-in-use-127001-5000.md)"
+26a7d0d9b6,"I spun up docker compose for the homework, but when I try to open Adminer in my browser it won't load anything. Am I missing something in the URL?",True,1,True,True,True,True,True,True,True,"The answer is correct, follows the instructions, and provides the solution from the reference. The formatting is appropriate.","Add `index.php` to the end of the URL. 
+
+Try opening:
+`http://127.0.0.1:8080/index.php`
+
+Sources:
+- [Adminer Not Loaded](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-5/020_26a7d0d9b6_adminer-not-loaded.md)"
+5686aea16e,Why am I getting a TypeError when trying to use accuracy_score from scikit-learn in my notebook?,True,2,True,True,True,True,True,True,True,"The assistant provided a clear, accurate, and concise answer based on the provided reference. It correctly identified the solution to the TypeError by using the `sklearn.metrics` module and provided the source link as requested.","If you encounter a `TypeError: 'numpy.float64' object is not callable` when using `accuracy_score`, you can solve it by importing `metrics` from `sklearn` and calling it that way:
+
+```python
+from sklearn import metrics
+
+metrics.accuracy_score(y_train, y_pred >= 0.5)
+```
+
+Sources:
+- [Error in use of accuracy_score from sklearn in Jupyter (sometimes)](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-3/025_5686aea16e_error-in-use-of-accuracy_score-from-sklearn-in-jup.md)"
+f3254c8c94,Does anyone have a good guide or instructions for getting CUDA and cuDNN set up on Ubuntu 22.04?,True,1,True,True,True,True,True,True,True,"The assistant correctly identified the relevant FAQ entry, provided the link, and followed the formatting instructions, including the sources section.","To set up CUDA and cuDNN on Ubuntu 22.04 (for instance, to run TensorFlow with a local GPU), you can follow this simplified guide:
+
+- [CUDA & cuDNN Installation Guide on Ubuntu 22.04](https://gist.github.com/denguir/b21aa66ae7fb1089655dd9de8351a202)
+
+Sources:
+- [How to install CUDA & cuDNN on Ubuntu 22.04](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-8/004_f3254c8c94_how-to-install-cuda-cudnn-on-ubuntu-2204.md)"
+497269a77f,My local Spark setup can't find my Google Cloud credentials even though I followed the video. How do I fix this?,True,1,True,True,True,True,True,True,True,"The assistant correctly identified the issue, provided a concise solution based on the reference, and included the source link in the requested format.","Make sure that your GCP credentials are located in your VM under the exact path defined in your script.
+
+Sources:
+- [Connecting from local Spark to GCS: Spark does not find my Google credentials as shown in the video?](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-6/012_497269a77f_connecting-from-local-spark-to-gcs-spark-does-not.md)"
+636cd61ba8,"Why does my data split or model output keep changing every time I rerun the code, and how do I make it reproducible?",True,2,False,True,True,True,True,True,True,"The answer provides clear, practical steps to address the student's question about reproducibility. While the assistant included more technical detail than the minimal reference provided, this detail is factually grounded in the provided sources (which are valid FAQ records) and is highly relevant for the student to achieve reproducibility in the context of the course curriculum. The sources are correctly linked.","Your data split or model output keeps changing because random operations (like data shuffling or weight initialization) use a different random state each time they run. 
+
+To make your code reproducible:
+- **For data splits:** Use a random seed (such as `random_state=42`) in functions like `train_test_split`. If you are making multiple splits, make sure to set it for every split.
+- **For manual shuffling:** Recreate the index array right before shuffling rather than reusing a previously shuffled index array:
+  ```python
+  n = len(df)
+  idx = np.arange(n)
+  np.random.seed(seed)
+  np.random.shuffle(idx)
+  ```
+- **For deep learning (e.g., TensorFlow):** Set a global random seed and enable determinism:
+  ```python
+  seed = 1234
+  tf.keras.utils.set_random_seed(seed)
+  tf.config.experimental.enable_op_determinism()
+  ```
+
+Sources:
+- [Random seed 42](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-2/014_0f5754c053_random-seed-42.md)
+- [Homework 3: Use of random seed](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-3-homework/005_40abba5fd9_homework-3-use-of-random-seed.md)
+- [Homework 2 Q5/Q6: my RMSE is far from all the options after changing the seed. What should I check?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-2-homework/005_bdcc3ae17b_homework-is-the-rmse-result-close-to-the-options.md)
+- [Reproducibility with TensorFlow using a seed point](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-8/015_ee14ae778d_reproducibility-with-tensorflow-using-a-seed-point.md)"
+f884543e2c,"Hey everyone, does anyone know how to get md5sum working on a Mac? I keep getting a command not found error when trying to check my model files.",True,1,True,True,True,True,True,True,True,"The assistant correctly identified the need for `md5sha1sum` on macOS, provided the installation command, and showed how to use it, matching the reference material exactly. It also included the source link in the requested format.","To install and use `md5sum` on macOS, use Homebrew to install `md5sha1sum`:
+
+```bash
+brew install md5sha1sum
+```
+
+Then you can run the command to check the hash for your files:
+
+```bash
+md5sum model1.bin dv.bin
+```
+
+Sources:
+- [Installing md5sum on Macos](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-5/029_f884543e2c_installing-md5sum-on-macos.md)"
+785b277339,How many days do we have to finish peer reviews after they are assigned?,True,1,True,True,True,True,True,True,True,"The answer correctly summarizes the information from the reference, provides practical advice to check the platform, and includes the source link. The tone is appropriate for a TA.","You have about a week (roughly one week) to finish peer reviews once they are assigned. 
+
+To ensure you don't miss the deadline:
+- Check the exact deadline on the course management platform alongside your assigned projects, as the review window can shift based on when reviews are opened manually.
+- Make sure to complete them while the window is open, as reviews only count during this period.
+
+Sources:
+- [How long do I have to complete the peer reviews once they're assigned?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/project/024_785b277339_peer-review-window-length.md)"
+424d68d110,"I am getting a scipy is not defined error when trying to use flow_from_dataframe with ImageDataGenerator, how can I fix this?",True,1,True,True,True,True,True,True,True,"The answer directly addresses the student's problem using the provided reference material. It is clear, concise, follows the formatting requirements, and includes the correct source.","To resolve the `scipy is not defined` error when running `ImageDataGenerator.flow_from_dataframe`:
+
+1. Ensure that `scipy` is installed in your environment by running:
+   ```bash
+   pip install scipy
+   ```
+2. Restart your Jupyter kernel and run the code again.
+
+Sources:
+- [Error when running ImageDataGenerator.flow_from_dataframe](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/misc/011_424d68d110_error-when-running-imagedatageneratorflow_from_dat.md)"
+febc213623,"I already passed my project, how long do I have to wait to receive the certificate email?",True,2,True,True,True,True,True,True,True,"The answer correctly reflects the reference information, is concise, and includes the requested sources.","Certificates are generated manually in one batch for all graduates of the cohort after the last project attempt and its peer reviews are fully over. 
+
+If you passed an earlier attempt, you will need to wait until all remaining attempts and reviews are finished. Make sure that the certificate name in your profile on the course management platform is correct before then. 
+
+When your certificate is ready, you will receive an email (be sure to check your spam folder just in case).
+
+Sources:
+- [I passed the project. When will I get my certificate?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/project/032_febc213623_i-passed-the-project-when-will-i-get-my-certificat.md)
+- [How do I get my certificate?](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/general/025_6314bc3029_how-do-i-get-my-certificate.md)"
+ac86a07238,Why does my uv.lock file show a different scikit-learn version than what is required for Homework 5?,True,2,True,True,True,True,True,True,True,"The answer directly addresses the user's issue by providing the necessary commands to sync the environment, correctly identifies the expected version (1.7.2), and includes the required source link. It follows the instructions perfectly.","To make sure your environment matches the required version for Homework 5, switch to the homework directory and sync your lock file using the following commands:
+
+```bash
+cd cohorts/2026/homework/05-deployment
+uv sync --locked
+uv run python -c 'import sklearn; print(sklearn.__version__)'
+```
+
+The correct project configuration in `pyproject.toml` and `uv.lock` specifies `scikit-learn==1.7.2`.
+
+Sources:
+- [When answering Homework 5 Question 2, why does `uv.lock` show `scikit-learn == 1.9.1` instead of the `1.7.2` version specified in the assignment?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-5/076_ac86a07238_hw5-q2-uv-lock-scikit-learn-mismatch.md)"
+866d3bbbed,Is there a way to set up a local development environment using Docker instead of installing Anaconda on my Linux machine?,True,1,True,True,True,True,True,True,True,"The assistant provided the exact steps and code from the reference to set up a Docker environment, correctly excluding unnecessary commentary. It followed all instructions, including the sources format.","Yes, you can set up a local development environment using Docker instead of installing Anaconda. 
+
+1. Create a file named `Dockerfile` with the following content:
+
+```dockerfile
+FROM docker.io/bitnami/minideb:bookworm
+
+RUN install_packages wget ca-certificates vim less silversearcher-ag
+
+RUN wget https://repo.anaconda.com/archive/Anaconda3-2022.05-Linux-x86_64.sh && bash Anaconda3-2022.05-Linux-x86_64.sh -b -p /opt/anaconda3
+
+RUN bash /tmp/Anaconda3-2022.05-Linux-x86_64.sh -b -p /opt/anaconda3 && \
+    rm /tmp/Anaconda3-2022.05-Linux-x86_64.sh
+
+ENV PATH=""/opt/anaconda3/bin:$PATH"" \
+    HOME=""/app""
+
+EXPOSE 8888
+
+WORKDIR /app
+
+USER 1001
+
+ENTRYPOINT [ ""jupyter"", ""notebook"", ""--ip"", ""0.0.0.0"" ]
+```
+
+2. Build the Docker image:
+```bash
+docker build -f Dockerfile -t mlops:v0 .
+```
+
+3. Run the container:
+```bash
+mkdir app
+chmod -R 777 app
+docker run --name jupyter -p 8888:8888 -v ./app:/app mlops:v0
+```
+
+You can access the Jupyter environment via the URL shown in the container logs, and your files will be stored in the local `app` directory.
+
+Sources:
+- [Using a docker image as development environment (Linux)](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-1/048_866d3bbbed_using-a-docker-image-as-development-environment-li.md)"
+4a09a151e5,How do I connect an MCP server running inside Docker to Antigravity?,True,1,True,True,True,True,True,True,True,"The answer accurately reflects the information in the reference FAQ, follows the instructions, and provides the source.","To connect an MCP server running inside Docker to Antigravity:
+
+1. Locate Antigravity's MCP configuration file at `~/.gemini/antigravity/mcp_config.json`.
+2. Either open the container as a dev-container, or put a `docker run ...` command directly into your MCP config.
+3. If using `stdio`, ensure your launcher (such as a `.bat` file) passes input on `stdin` and writes to `stdout`. 
+
+*(Note: Many users find it easier to run inside a WSL VM and use ""Connect to WSL"" remote development in VS Code/Antigravity instead).*
+
+Sources:
+- [How do I get an MCP server running in a Docker container to work with Antigravity?](https://github.com/DataTalksClub/faq/blob/main/_questions/ai-dev-tools-zoomcamp/05-agent-capabilities/003_4a09a151e5_how-do-i-get-an-mcp-server-running-in-a-docker-con.md)"
+554d0eb78b,"Do I need to spend a lot of money on OpenAI API credits for this course, or will a few dollars be enough?",True,2,True,True,True,True,True,True,True,"The answer is accurate, addresses the student's concern about costs, and provides the sources as requested. It correctly notes that costs are minimal and offers a helpful tip about alternatives mentioned in the FAQ.","Using the OpenAI API for the course costs very little. A few dollars will be more than enough. 
+
+* You can recharge starting from $5, but your initial usage will usually only be fractions of one cent.
+* Alternatively, you don't even have to pay for OpenAI; you can use free or low-cost alternatives listed in the course repository.
+
+Sources:
+- [OpenAI: How much will I have to spend to use the Open AI API?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/module-1-rag/005_554d0eb78b_openai-how-much-will-i-have-to-spend-to-use-the-op.md)
+- [OpenAI: Do I have to subscribe and pay for Open AI API for this course?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/module-1-rag/006_85384a18e5_openai-do-i-have-to-subscribe-and-pay-for-open-ai.md)"
+60da2ce9c6,Why am I getting an invalid compose file error with unsupported config options when trying to start Mage with Docker?,True,3,True,True,True,True,True,True,True,"The assistant correctly identified the cause of the error (outdated Docker Compose), provided the exact steps to resolve it as outlined in the reference, and included the source link. The answer is concise and accurate.","This error usually occurs because your installed version of Docker Compose is outdated and does not support the configuration options used in the `docker-compose.yml` file. 
+
+To fix this, update Docker Compose to the latest version:
+
+1. **Download the latest version of Docker Compose:**
+   ```bash
+   sudo curl -L ""https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)"" -o /usr/local/bin/docker-compose
+   ```
+
+2. **Apply executable permissions to the binary:**
+   ```bash
+   sudo chmod +x /usr/local/bin/docker-compose
+   ```
+
+Sources:
+- [Docker: Update docker-compose to initiate Mage](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-3/004_60da2ce9c6_docker-update-docker-compose-to-initiate-mage.md)"
+cc8c2d4b32,"Hey everyone, I'm trying to deploy my model using Elastic Beanstalk with `eb create`, but it keeps failing with a VPC configuration error. How do I fix this?",True,1,True,True,True,True,True,True,True,"The assistant correctly identified the cause of the VPC configuration error based on the FAQ provided. It provided a clear, step-by-step solution, included the relevant source link, and kept the tone professional and practical.","To fix a VPC configuration error when using `eb create`, it typically means there is no default VPC for your selected region. Follow these steps:
+
+1. Go to the AWS Console and make sure your region is selected correctly in the top bar (e.g., `us-east-2`).
+2. Search for ""VPC"" and navigate to **""Your VPCs""** from the left-hand menu.
+3. If no VPCs are listed, you will see an option to **Create a default VPC**. Click it.
+4. Once the default VPC is created, rerun your `eb create` command.
+
+Sources:
+- [Default VPC Error when deploying to AWS Elastic Beanstalk](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-5/052_cc8c2d4b32_default-vpc-error-when-deploying-to-aws-elastic-be.md)"
+8d914fcbe3,Is Python 3.12 compatible with the current version of TF Lite we are using in the course?,True,1,True,True,True,True,True,True,True,The answer correctly states that Python 3.12 is not supported by the TF Lite version used in the course. It provides the relevant source link as requested in the instructions.,"No, the latest versions of TF Lite do not support Python 3.12 yet. You can check the [updates.md](https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/master/09-serverless/updates.md) file for more details.
+
+Sources:
+- [Python 3.12 vs TF Lite 2.17](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-9/033_8d914fcbe3_python-312-vs-tf-lite-217.md)"
+f831690b89,How do I authenticate Docker with AWS ECR from my terminal?,True,1,True,True,True,True,True,True,True,"The answer provides the correct command as specified in the reference, uses clear placeholders, and includes appropriate source links. It also provides a useful alternative for users with existing configurations.","To authenticate Docker with AWS ECR from your terminal, run the following command (replacing `<REGION>` and `<ACCOUNTID>` with your specific AWS region and account ID):
+
+```bash
+aws ecr get-login-password --region <REGION> | docker login --username AWS --password-stdin <ACCOUNTID>.dkr.ecr.<REGION>.amazonaws.com
+```
+
+Alternatively, if you have your default region and AWS credentials already configured, you can use:
+
+```bash
+aws ecr get-login-password --region $(aws configure get region) | docker login --username AWS --password-stdin ""$(aws sts get-caller-identity --query ""Account"" --output text).dkr.ecr.$(aws configure get region).amazonaws.com""
+```
+
+Sources:
+- [How do I log in to AWS ECR from the terminal using Docker?](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-5/001_f831690b89_how-do-i-log-in-to-aws-ecr-from-the-terminal-using.md)
+- [Docker: aws.exe: error: argument operation: Invalid choice — Docker can not login to ECR.](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-4/002_74974bf558_docker-awsexe-error-argument-operation-invalid-cho.md)
+- [Command aws ecr get-login --no-include-email returns “aws: error: argument operation: Invalid choice…”](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-9/024_f067a2c8e6_command-aws-ecr-get-login-no-include-email-returns.md)"
+51bc7e280d,"I'm getting a permission denied error when trying to run mkdir .ssh in my terminal, how do I fix this?",True,1,True,True,True,True,True,True,True,"The assistant correctly identified that the issue is due to attempting to create the directory in the root folder, provided the correct solution (navigate to home directory with `cd ~` then `mkdir .ssh`), and included the source link as required.","This error happens because you are trying to create the directory in the root folder (`/`). 
+
+To fix it, navigate to your home directory first:
+
+```bash
+cd ~
+```
+
+Then create the `.ssh` directory:
+
+```bash
+mkdir .ssh
+```
+
+Sources:
+- [GCP VM - mkdir: cannot create directory ‘.ssh’: Permission denied](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-1-gcp/015_51bc7e280d_gcp-vm-mkdir-cannot-create-directory-ssh-permissio.md)"
+601b847b43,"I keep getting an autologging warning about an unsupported sklearn version when running mlflow.sklearn, which version should I use to fix this?",True,1,True,True,True,True,True,True,True,The assistant accurately provided the version range mentioned in the reference and suggested the alternative mentioned in the reference (upgrading MLflow). The answer is concise and includes the source.,"To fix the unsupported sklearn version warning when running `mlflow.sklearn`, use a scikit-learn version between **0.24.1 and 1.4.2**. Alternatively, you can try upgrading MLflow.
+
+Sources:
+- [Unsupported Scikit-Learn version](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-2/030_601b847b43_unsupported-scikit-learn-version.md)"
+30622af850,"What is the correct sequence to set up the network, Postgres, and the ingestion script using Docker, and how do I make sure they can talk to each other?",True,1,True,True,True,True,True,True,True,"The answer accurately reflects the steps provided in the reference. It correctly identifies how to ensure communication between containers (using the network and using the container name as the host). It is clear, concise, and includes the correct source.","To set up the network, Postgres, and the ingestion script so they can talk to each other, follow this sequence:
+
+### Step 1: Create a common network
+Create a Docker network so the containers can communicate with each other:
+```bash
+docker network create pg-network
+```
+
+### Step 2: Run the Postgres container
+Start the Postgres container and attach it to the network (note: using `postgres:16` helps avoid potential version compatibility issues present in newer releases):
+```bash
+docker run -it \
+    -e POSTGRES_USER=""root"" \
+    -e POSTGRES_PASSWORD=""root"" \
+    -e POSTGRES_DB=""ny_taxi"" \
+    -v ny_taxi_postgres_data:/var/lib/postgresql \
+    -p 5432:5432 \
+    --network=pg-network \
+    --name pgdatabase \
+    postgres:16
+```
+
+### Step 3: Build the Docker container for the pipeline
+Build your ingestion script image (make sure your current directory is where your `Dockerfile` and script are located):
+```bash
+docker build -t taxi_ingest:v001 .
+```
+
+### Step 4: Run the ingestion container
+Run the container on the same network (`--network=pg-network`). Crucially, to make sure it talks to Postgres, **set the host parameter (`--pg_host`) to the exact container name of the database (`pgdatabase`)** rather than `localhost`:
+```bash
+docker run -it \
+    --network=pg-network \
+    taxi_ingest:v001 \
+    --pg_user=root \
+    --pg_pass=root \
+    --pg_host=pgdatabase \
+    --pg_port=5432 \
+    --pg_db=ny_taxi \
+    --year=2021 \
+    --month=1 \
+    --target_table=yellow_taxi_trips
+```
+
+Sources:
+- [How do I ensure that the ingestion pipeline runs successfully and in what order should I build and run the containers?](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-1-postgres/002_30622af850_ingest-pipeline-setup.md)"
+2dc4089953,"Why do my stopped docker containers keep taking up disk space, and how do I make them delete automatically when I exit?",True,2,True,True,True,True,True,True,True,"The assistant correctly identifies the use of the --rm flag to prevent container accumulation. While the answer includes an extra tip (docker system prune) not explicitly in the reference, it is accurate for solving the student's problem about disk space. The sources are provided correctly.","Stopped containers take up disk space because Docker preserves them by default so you can inspect logs or restart them later. 
+
+To make containers delete automatically when they exit, use the **`--rm`** flag when running them:
+
+```bash
+docker run --rm [options] image_name
+```
+
+To clean up existing stopped containers and free up disk space right now, run:
+
+```bash
+docker system prune
+```
+
+Sources:
+- [Why do we need the --rm flag?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-5/013_2dc4089953_why-do-we-need-the-rm-flag.md)
+- [Docker: no disk space left error when doing docker compose up](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-5/014_258d55402b_docker-no-disk-space-left-error-when-doing-docker.md)"
+0e8bce921a,"I'm getting a Py4JJavaError when running spark-submit for my Kafka streaming script, how can I fix this?",True,1,True,True,True,True,True,True,True,"The assistant provided a very thorough answer that covers the specific FAQ question requested, while also incorporating relevant related troubleshooting steps from other parts of the course FAQ that address the same issue (Py4JJavaError in the context of Spark/Kafka). The information provided is accurate, helpful, and clearly sourced.","To fix the `Py4JJavaError` when running `spark-submit`, check the following common causes and solutions:
+
+### 1. Java Version Mismatch
+Ensure your Java version is either **Java 11** or **Java 8**. 
+
+* Check your default version:
+  ```bash
+  java --version
+  ```
+* If you have Java 11 installed but it's not set as default (common on macOS), set your `JAVA_HOME` explicitly:
+  ```bash
+  export JAVA_HOME=$(/usr/libexec/java_home -v 11.0.22)
+  ```
+  *(adjust the path/version number as needed)*
+
+### 2. PySpark Version Mismatch with Docker/Spark Master
+If you see errors related to connection timeouts or unresponsive masters (e.g., `Application has been killed. Reason: All masters are unresponsive!`):
+* Check your local PySpark and Spark versions (`pyspark --version` and `spark-submit --version`).
+* Downgrade your local PySpark to match the version used in your Docker container/environment (e.g., version `3.3.1`).
+* Adjust the `SPARK_VERSION` variable in your setup scripts if needed.
+
+### 3. Check Spark Master Logs for Details
+If the error persists, check the container logs to find the root cause:
+1. List running containers:
+   ```bash
+   docker ps
+   ```
+2. Access the Spark master container shell:
+   ```bash
+   docker exec -it <spark_master_container_id> bash
+   ```
+3. View the Spark master logs:
+   ```bash
+   cat logs/spark-master.out
+   ```
+
+Sources:
+- [Python Kafka: ./spark-submit.sh streaming.py Error: py4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-7/016_0e8bce921a_python-kafka-spark-submitsh-streamingpy-error-py4j.md)
+- [Python Kafka: ./spark-submit.sh streaming.py - ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-7/014_477104b863_python-kafka-spark-submitsh-streamingpy-error-stan.md)
+- [Python Kafka: ./spark-submit.sh streaming.py - How to check why Spark master connection fails](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-7/015_e7015b4263_python-kafka-spark-submitsh-streamingpy-how-to-che.md)"
+e43abaa421,"I'm trying to run docker-compose on Linux, but it keeps giving me a command not found error or says the binary is missing. How do I fix this installation issue?",True,1,True,True,True,True,True,True,True,"The assistant provides a clear and practical solution, correctly uses the provided reference, and correctly formats the source link. The advice about `docker compose` vs `docker-compose` is helpful context often associated with this issue, even if not explicitly in the short reference snippet provided.","To fix the `""docker-compose: command not found""` or missing binary error on Linux, try the following steps:
+
+1. **Check for Modern Docker Compose (v2):**
+   Modern versions of Docker (20.10+) include Compose v2 built-in. Instead of running `docker-compose` (with a hyphen), try using it as a subcommand:
+   ```bash
+   docker compose up
+   ```
+
+2. **Manually Install or Fix the `docker-compose` Binary:**
+   If you specifically need the standalone `docker-compose` binary, download and place it in your `PATH` using your system's architecture (typically `x86_64` or `aarch64`):
+
+   ```bash
+   sudo curl -L ""https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)"" \
+     -o /usr/local/bin/docker-compose
+   sudo chmod +x /usr/local/bin/docker-compose
+   ```
+
+   If you already downloaded a file with a suffix like `docker-compose-linux-x86_64`, you can rename and move it manually:
+   ```bash
+   sudo mv docker-compose-linux-x86_64 /usr/local/bin/docker-compose
+   sudo chmod +x /usr/local/bin/docker-compose
+   ```
+
+Sources:
+- [docker compose: installation problems (binary not found, exec format error, credentials error, dial unix /var/run/docker.sock)](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-1-docker/024_e43abaa421_docker-docker-compose-still-not-available-after-ch.md)"
+c717810bc6,"Why is my Kestra backfill showing as running, but no results or executions are showing up anywhere?",True,1,True,True,True,True,True,True,True,"The assistant accurately identifies the bug mentioned in the FAQ, provides the correct solution (removing the timezone from triggers), provides the link to the issue, and includes the correct source. The answer is concise and follows all instructions.","This behavior appears to be a known bug in Kestra. 
+
+**Solution:**
+Remove the timezone from triggers in your script. You can track more details about this bug on [GitHub Issue #7227](https://github.com/kestra-io/kestra/issues/7227).
+
+Sources:
+- [Kestra: Backfill showing getting executed but not getting results or showing up in executions](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-2/025_c717810bc6_kestra-backfill-showing-getting-executed-but-not-g.md)"
+92f8926c92,Is there an alternative way to install Kind if Powershell and Choco are not working on Windows?,True,2,True,True,True,True,True,True,True,"The assistant provided the solution from the FAQ (installing via Go) and also offered an additional valid alternative (manual installation). While the FAQ only explicitly mentions the Go method, the assistant's answer is helpful and technically accurate. The sources are linked correctly.","If PowerShell and Choco are not working, you can install Kind using **Go** or by performing a **manual installation**:
+
+### Option 1: Install via Go
+1. Download and install Go from [go.dev/doc/install](https://go.dev/doc/install).
+2. Confirm the installation:
+   ```bash
+   go version
+   ```
+3. Install Kind:
+   ```bash
+   go install sigs.k8s.io/kind@v0.20.0
+   ```
+4. Confirm the Kind installation:
+   ```bash
+   kind --version
+   ```
+
+### Option 2: Manual Installation
+1. Download the Windows binary build for Kind directly from the [Kind quick start guide](https://kind.sigs.k8s.io/docs/user/quick-start/#installation).
+2. Rename the downloaded file to `kind.exe`.
+3. Place it in a folder on your computer (e.g., `C:\tools\`) and add that folder's path to your Windows **PATH** environment variables so your terminal can recognize the `kind` command.
+
+Sources:
+- [Install Kind via Go package](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-10/013_92f8926c92_install-kind-via-go-package.md)
+- [Why is kind not recognized after installing it on Windows?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-10/020_4076e3f3a6_kind-is-not-recognized-as-an-internal-or-external.md)"
+ba50d9e0bc,I'm getting docker pull rate limit errors and low disk space warnings after trying to set up Mage inside a subfolder of the repository. Is there a better way to structure this?,True,2,False,True,False,False,False,True,False,"The assistant failed to use the provided reference information which explicitly addresses the issue of setting up Mage as a subfolder of the repository. Instead, it claimed the FAQ did not cover it and directed the student to Slack.","The course FAQ does not currently cover specific details about structuring Mage inside a subfolder or handling Docker rate limit and disk space warnings related to it. 
+
+Please ask your question in the course Slack channel so other students and instructors can help you with your repository structure and Docker configuration!"
+fb43c209d9,What's the best way to securely manage my GCP credentials and environment variables in my python scripts without hardcoding them?,True,1,True,True,True,True,True,True,True,"The answer provides a clear, practical, and accurate guide based on the provided FAQ. It includes all necessary steps, provides code examples, and includes the required source link. The addition of the `.gitignore` advice is a helpful, standard practice improvement on the base answer.","The easiest and most secure way to manage GCP credentials and environment variables (such as `GOOGLE_APPLICATION_CREDENTIALS` and `GCP_GCS_BUCKET`) without hardcoding them—especially if you intend to push your project to a git repository—is by using a `.env` file along with the `python-dotenv` package.
+
+### Steps to set it up:
+
+1. **Install `python-dotenv`**:
+   ```bash
+   pip install python-dotenv
+   ```
+
+2. **Create a `.env` file** in your project root directory and add your variables:
+   ```env
+   GOOGLE_APPLICATION_CREDENTIALS=/path/to/your/credentials.json
+   GCP_GCS_BUCKET=your-bucket-name
+   ```
+   *(Make sure to add `.env` to your `.gitignore` file so you don't accidentally commit your secrets).*
+
+3. **Load and use the variables in your Python script**:
+   ```python
+   from dotenv import load_dotenv
+   import os
+
+   # Load environment variables from .env file
+   load_dotenv()
+
+   # Access the environment variables
+   credentials_path = os.getenv(""GOOGLE_APPLICATION_CREDENTIALS"")
+   bucket_name = os.environ.get(""GCP_GCS_BUCKET"")
+   ```
+
+Sources:
+- [How to set environment variable easily for any credentials](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-4/050_fb43c209d9_how-to-set-environment-variable-easily-for-any-cre.md)"
+c306f20bf3,"Why is my deployment dashboard failing to find the data from my REST API pipeline using dlt.attach, and how do I fix the dataset name mismatch?",True,1,True,True,True,True,True,True,True,"The assistant correctly identifies the issue as a dataset name mismatch, provides the steps to fix it by matching the dashboard's dataset name to the pipeline's dataset name, and includes the correct source link.","To fix the dataset name mismatch and allow your deployment dashboard to find the data:
+
+1. Open your REST API pipeline script (e.g., `rest_api_pipeline.py`) and check the `dlt.pipeline(..., dataset_name=""..."")` call to find the exact dataset name it writes to (for example, `dataset_name=""traces""`).
+2. Update your dashboard attach snippet to use that exact dataset name instead of a mismatching one (like `agent_logs`), for example:
+   ```python
+   dlt.attach(""agent_traces"", destination=""playground"", dataset_name=""traces"")
+   ```
+
+Sources:
+- [dlt.attach() in the deployment lesson uses the wrong dataset name—how do I fix it for the REST API pipeline dashboard?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/workshops-dlthub/011_c306f20bf3_dlt-attach-wrong-dataset-name-deploy-rest-api-dash.md)"
+010794bfff,Where can I host my Streamlit app so that reviewers can access the live URL for the cloud deployment bonus?,True,1,True,True,True,True,True,True,True,"The assistant correctly identified the three recommended hosting options from the reference FAQ, included the note about why static hosts don't work, and provided the correct source link.","To get a live URL for your Streamlit app (such as for a cloud deployment bonus), you can use one of the following working options:
+
+1. **Render**: Connect your GitHub repo as a Blueprint (`render.yaml`). Render can build your Dockerfile automatically, which is typically the easiest option.
+2. **GCP Cloud Run**: Serverless containers (which can also be scripted with Terraform).
+3. **Fly.io**: Use `fly launch --no-deploy` followed by `fly deploy`.
+
+*(Note: Static landing hosts like Vercel, Netlify, or GitHub Pages cannot run `streamlit run` because Streamlit requires a long-running server.)*
+
+Sources:
+- [How do I deploy my Streamlit app to the cloud and get the live URL for the Cloud Deployment bonus?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/project/030_010794bfff_streamlit-cloud-deployment-bonus-live-url.md)"
+542abbcb6a,"Hey everyone, I'm trying to download a dataset on my Mac using wget in a Jupyter notebook, but I'm getting an error about a certificate failure. Does anyone know how to bypass this?",True,1,True,True,True,True,True,True,True,"The assistant correctly identified the solution from the reference, provided the exact commands, and included the required source link. The tone is appropriate and the answer is concise.","To bypass the certificate error when using `wget` in a Jupyter Notebook on macOS, add `--no-check-certificate` to your command:
+
+```bash
+!wget <website_url> --no-check-certificate
+```
+
+Alternatively, you can use the Python library `wget`:
+
+```bash
+python -m wget <url>
+```
+
+Sources:
+- [wget - ERROR: cannot verify <website> certificate  (MacOS)](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-1-data/006_542abbcb6a_wget-error-cannot-verify-website-certificate-macos.md)"
+f6cae4f09b,Do I need any prior trading background or advanced statistics knowledge to take this course?,True,1,True,True,True,True,True,True,True,"The assistant answers the question accurately based on the provided reference. It correctly identifies that no deep knowledge in trading or statistics is required, highlights the Python/analytical requirement, and includes the relevant sources. The extra suggestions (Investopedia, etc.) are helpful and do not contradict the FAQ facts.","No, you do not need deep financial-market or trading knowledge, nor advanced statistics. 
+
+* **Trading/Finance background:** No deep knowledge is required. While having some background helps, you can start without it by reading up on terms as you go using resources like Investopedia, ChatGPT, Khan Academy, or Zerodha Varsity. The hard requirement is just Python and an analytical mindset.
+* **Statistics:** No advanced statistics knowledge is required. Only basic distributions and simple statistical models are shown. 
+
+Sources:
+- [Do I need to know statistics or have trading experience?](https://github.com/DataTalksClub/faq/blob/main/_questions/stock-markets-analytics-zoomcamp/general/011_f6cae4f09b_do-i-need-to-know-statistics-or-have-trading-exper.md)
+- [Do I need a finance background to take this course?](https://github.com/DataTalksClub/faq/blob/main/_questions/stock-markets-analytics-zoomcamp/general/002_6f669a2215_do-i-need-a-finance-background-to-take-this-course.md)"
+87d4ea4e08,How can I systematically test and tune different field weights for my search engine?,True,1,True,True,True,True,True,True,True,"The assistant's answer accurately captures the steps provided in the reference FAQ. It is concise, well-structured, and includes the correct source.","To systematically test and tune different field weights for a search engine, you can evaluate different weight settings against a ground-truth dataset using the following approach:
+
+1. Create a small set of representative questions.
+2. Mark which documents should be retrieved for each question.
+3. Try different field weights.
+4. Compare retrieval metrics such as hit rate, precision@k, recall@k, or MRR.
+
+*(Note: While you can tune weights by trial and error for small projects, evaluating against a ground-truth dataset is the more reliable approach.)*
+
+Sources:
+- [How should I choose field weights for minsearch or another search engine?](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/module-1-rag/022_87d4ea4e08_how-should-i-choose-field-weights-for-minsearch.md)"
+e053b881de,Where can I find the schedule and due dates for homework and projects?,True,1,False,True,False,False,True,True,False,The answer provided by the AI is generic and does not reflect the specific 2025 cohort information contained in the reference FAQ provided. It points to generic links rather than the specific cohort/calendar links mentioned in the reference material provided for evaluation.,"You can find the schedule and exact deadlines for homework assignments on your course's platform/timeline page (for example, on the course platform such as `courses.datatalks.club` or on the specific homework submission page). 
+
+Sources:
+- [Homework: where can I find the schedule and/or deadlines of each homework assignment?](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/general/012_90b9e103c7_homework-where-can-i-find-the-schedule-andor-deadl.md)
+- [Homework: when is the homework due date?](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/general/013_df10d8e0e7_homework-is-the-due-date-for-homework-20th-may-how.md)"
+32629a67dc,"Why am I getting a VIRTUAL_ENV warning when trying to run my homework scripts with uv, and how do I get rid of it?",True,1,True,True,True,True,True,True,True,"The assistant correctly identified the cause of the warning, provided the two solutions mentioned in the reference, used the correct source link, and followed all formatting instructions.","When you run `uv run`, `uv` uses the project's environment by default. If `VIRTUAL_ENV` is set to a different environment, `uv` warns that it will ignore that environment.
+
+To get rid of the warning:
+
+1. Deactivate the old environment and run the command again:
+   ```bash
+   deactivate
+   uv run python smoke_test.py
+   ```
+
+2. Alternatively, if you intentionally want to run the command in the active environment, pass `--active`:
+   ```bash
+   uv run --active python smoke_test.py
+   ```
+
+Sources:
+- [How do I fix the VIRTUAL_ENV warning when running Homework 5 scripts with uv?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-5-homework/009_32629a67dc_uv-virtualenv-mismatch-venv-warning-module-5.md)"
+15e931476c,"I'm getting a WinError 126 about a missing fbgemm.dll module when trying to import torch on Windows, does anyone know how to fix this?",True,1,True,True,True,True,True,True,True,"The answer addresses the student's question accurately using the provided reference. It is concise, provides the solutions mentioned, and includes the required sources.","To fix the `WinError 126` regarding `fbgemm.dll` when importing torch on Windows, you can try one of the following solutions:
+
+- **Solution 1**: Install the Microsoft Visual C++ Redistributable.
+- **Solution 2**: Install Visual Studio (not Visual Studio Code). 
+
+For more details, check [PyTorch discussion](https://discuss.pytorch.org/t/failed-to-import-pytorch-fbgemm-dll-or-one-of-its-dependencies-is-missing/201969).
+
+Sources:
+- [In Windows OS: OSError: [WinError 126] The specified module could not be found. Error loading ""C:\Users\USER\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\lib\fbgemm.dll"" or one of its dependencies.](https://github.com/DataTalksClub/faq/blob/main/_questions/llm-zoomcamp/module-5/001_15e931476c_in-windows-os-oserror-winerror-126-the-specified-m.md)"
+d71f8cb2d0,Why am I getting an AttributeError about tb_frame when running the register_model script in my notebook for the week 2 homework?,True,1,True,True,True,True,True,True,True,The assistant accurately identifies the problem and provides the solution as described in the reference FAQ. It includes the source link as required by the instructions.,"You are getting this error because you copied the `register_model.py` script into a Jupyter notebook, which interferes with click decorators. 
+
+**Solution:**
+Remove the click decorators from the script.
+
+Sources:
+- [AttributeError: 'tuple' object has no attribute 'tb_frame'](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-2/037_d71f8cb2d0_attributeerror-tuple-object-has-no-attribute-tb_fr.md)"
+1322100525,"I'm getting a protobuf error and qemu core dump when trying to run the tensorflow serving docker container on my M1 Mac, is there an alternative image I should use?",True,1,True,True,True,True,True,True,True,"The assistant correctly identifies the issue as described in the reference, provides the correct steps to pull and run the alternative image, and includes the source link formatted correctly.","Yes, you can use an alternative Docker image for TensorFlow Serving on an Apple M1 Mac. 
+
+### Solution:
+1. Pull the alternative ARM64-compatible Docker image:
+   ```bash
+   docker pull emacski/tensorflow-serving:latest
+   ```
+
+2. Run the container using the alternative image:
+   ```bash
+   docker run -it --rm \
+   -p 8500:8500 \
+   -v $(pwd)/clothing-model:/models/clothing-model/1 \
+   -e MODEL_NAME=""clothing-model"" \
+   emacski/tensorflow-serving:latest-linux_arm64
+   ```
+
+Sources:
+- [Error downloading tensorflow/serving:2.7.0 on Apple M1 Mac](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-10/026_error-downloading-tensorflow.md)"
+4afbb7db24,"My prefect server keeps stopping immediately when I try to run prefect server start locally, how can I fix this?",True,2,False,True,True,True,True,True,False,"The assistant correctly identified that the FAQ does not provide a technical fix for the specific issue, as the reference only mentions workarounds (using Prefect Cloud or creating a GitHub issue). The assistant's response is accurate based on the provided reference. However, the source link provided at the end is completely unrelated to the topic (it points to a 'when does the course start' question), which is a quality issue. Despite this, the core instruction of admitting the FAQ doesn't cover the solution is followed.","The course FAQ does not have a specific fix listed for Prefect server stopping immediately upon startup. 
+
+Please check the [Prefect FAQ Document](https://docs.google.com/document/d/1K_LJ9RhAORQk3z4Qf_tfGQCDbu8wUWzru62IUscgiGU/edit?usp=sharing) or ask your question in the course Slack channel to get help from instructors and peers [Course: When does the course start?](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/general/001_9e508f2212_course-when-does-the-course-start.md)."
+eef043a042,Does this course teach us how to actually beat the market if the efficient market hypothesis suggests we can't?,True,1,True,True,True,True,True,True,True,"The assistant correctly addressed the user's question about the efficient market hypothesis by referencing the course FAQ. It provided a clear, bulleted summary of how the course approaches this topic and included the correct source link.","There are no guarantees you'll beat the market. Instead, the course focuses on growth relative to a benchmark:
+- You define your own benchmark (e.g., local market, global market, asset class, or a personal target).
+- You perform risk management.
+- You measure whether you beat your benchmark.
+- You stop when you don't see profits.
+
+Sources:
+- [If the efficient market hypothesis says you can't beat the market, how does the course deal with that?](https://github.com/DataTalksClub/faq/blob/main/_questions/stock-markets-analytics-zoomcamp/general/024_eef043a042_if-the-efficient-market-hypothesis-says-you-cant-b.md)"
+db219fef17,How can I access the same DataFrame from another Spark session in my application?,True,1,True,True,True,True,True,True,True,"The assistant accurately answered the question, provided the necessary steps/code snippets, included the required warning about the prefix, and linked to the source provided in the reference.","You can share DataFrames across different Spark sessions within the same application by using **Global Temporary Views**.
+
+**Step 1: Create a Global Temporary View**
+```python
+df.createOrReplaceGlobalTempView('trips_global')
+```
+
+**Step 2: Query the Global View from Another Session**
+```python
+spark.sql(""SELECT * FROM global_temp.trips_global"").show()
+```
+*Note: Global temporary views are stored in the `global_temp` database and must be referenced using the `global_temp.` prefix.*
+
+Sources:
+- [How do you share a DataFrame across multiple Spark sessions?](https://github.com/DataTalksClub/faq/blob/main/_questions/data-engineering-zoomcamp/module-6/027_db219fef17_spark-global-temp-views.md)"
+e35e6adc78,When should I use OneHotEncoder instead of DictVectorizer for my categorical features?,True,1,True,True,False,False,True,True,False,"The assistant provided information that was not found in the reference text provided (it hallucinated reasons like 'full control', 'pipelines', and 'handling unknown categories', which were not part of the reference). The reference simply explains the difference in input format (array vs dictionary) and ordering behavior. The assistant failed to correctly synthesize the provided reference information.","Use **OneHotEncoder** when:
+- You need full control.
+- You are working with scikit-learn pipelines.
+- You need to handle unknown categories safely.
+- Your input is an array (unlike `DictVectorizer`, which takes dictionaries).
+
+Sources:
+- [What is the difference between OneHotEncoder and DictVectorizer?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-3/017_e35e6adc78_what-is-the-difference-between-onehotencoder-and-d.md)
+- [Why did we not use OneHotEncoder(sklearn) instead of DictVectorizer?](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-1/032_e107978d25_why-did-we-not-use-onehotencodersklearn-instead-of.md)"
+e6ffad6be5,I'm getting an architecture warning about linux/amd64 and linux/arm64 when trying to run the docker image on my Mac. How can I fix this?,True,1,True,True,True,True,True,True,True,"The answer provides the correct fix as requested in the reference. While it includes additional context about building images (which is not strictly in the reference text but is common technical knowledge for this Docker issue), it remains helpful and practical. It correctly cites the sources.","To fix the architecture warning when running an `amd64` Docker image on an Apple Silicon (M1/M2/M3) Mac (`arm64`), you can explicitly specify the platform flag when running or building your container.
+
+### When running the image:
+Add `--platform linux/amd64` to your `docker run` command:
+```bash
+docker run -it --platform linux/amd64 --rm -p 9696:9696 your-image-name
+```
+
+### When building the image:
+If you are building your own image, you can force the platform during both build and run:
+```bash
+docker build --platform linux/amd64 -t your-image-name .
+docker run --platform linux/amd64 -p 9696:9696 your-image-name
+```
+Alternatively, you can add `--platform=linux/amd64` directly into the `FROM` line of your Dockerfile so it's always applied.
+
+Sources:
+- [Docker: The arm64 chip doesn’t match with Alexey’s docker image](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-4/032_e6ffad6be5_docker-the-arm64-chip-doesnt-match-with-alexeys-do.md)
+- [Apple Silicon (M1/M2/M3): docker run says 'requested image's platform (linux/amd64) does not match' or container fails with executable not found](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-5/067_15daf894c7_apple-silicon-amd64-platform.md)"
+b72a4be56d,Why am I getting a dimension mismatch error when doing matrix multiplication in the homework?,True,1,True,True,True,True,True,True,True,"The assistant provides a clear, practical answer that aligns with the reference while also including relevant context from the course FAQ regarding matrix multiplication operators and order. The information provided is accurate and useful for a student facing this error.","A dimension mismatch error during matrix multiplication usually happens for two reasons:
+
+1. **Incorrect Matrix Order:** The number of columns in the first matrix must match the number of rows in the second matrix. Check the order of your multiplication (for example, ensure you are using `XTX = XT @ X` instead of `X @ XT`).
+2. **Wrong Multiplication Operator:** In NumPy, the `*` operator performs element-wise multiplication (Hadamard product), not matrix multiplication. Use the `@` operator, `np.matmul()`, or `np.dot()` for matrix multiplication.
+
+Sources:
+- [How to avoid Value errors with array shapes in homework?](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-1-homework/002_b72a4be56d_how-to-avoid-value-errors-with-array-shapes-in-hom.md)
+- [Homework Q7: Multiplication operators.](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-1-homework/007_3ef50b0d88_homework-q7-multiplication-operators.md)
+- [Homework Q7: Final multiplication not having 5 column](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-1-homework/006_6a9d87d7d1_homework-q7-final-multiplication-not-having-5-colu.md)"
+ff0f22df21,"Why am I getting an invalid base64 error when trying to run the aws kinesis put-record command, and how do I fix it?",True,2,True,True,True,True,True,True,True,"The answer is accurate, follows the instructions, provides the fix as described in the reference, includes the command template, and cites the source correctly.","**Problem Description:**
+This issue typically occurs if you are using AWS CLI version 2, which handles binary and text data input formatting differently than version 1.
+
+**Solution:**
+Add the argument `--cli-binary-format raw-in-base64-out` to your command. This option will properly encode your data string into base64 before transmitting it to Kinesis.
+
+```bash
+aws kinesis put-record --cli-binary-format raw-in-base64-out [other parameters]
+```
+
+Sources:
+- [AWS CLI: 'Invalid base64' error after running `aws kinesis put-record`](https://github.com/DataTalksClub/faq/blob/main/_questions/mlops-zoomcamp/module-4/009_ff0f22df21_aws-cli-invalid-base64-error-after-running-aws-kin.md)"
+c0dcde5293,"How is information gain calculated using entropy, and what do the minimum and maximum values mean?",True,1,True,True,True,True,True,True,True,"The assistant correctly identified the formula for information gain and explained the meanings of the 0 and H(Y) values, exactly as specified in the reference. It also included the correct source link.","Information gain (or mutual information) $I(Y; X)$ is calculated using entropy as:
+
+$$I(Y; X) = H(Y) - H(Y | X)$$
+
+Where:
+- $H(Y)$ is the entropy of $Y$.
+- $H(Y | X)$ is the conditional entropy of $Y$ given $X$.
+
+**Meaning of the minimum and maximum values:**
+- **Minimum value ($0$):** If $X$ is completely uninformative about $Y$, then $I(Y; X) = 0$.
+- **Maximum value ($H(Y)$):** If $X$ is completely informative about $Y$, then $I(Y; X) = H(Y)$.
+
+Sources:
+- [Information Gain](https://github.com/DataTalksClub/faq/blob/main/_questions/machine-learning-zoomcamp/module-6/022_c0dcde5293_information-gain.md)"

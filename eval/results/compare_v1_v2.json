@@ -1,0 +1,35 @@
+{
+  "questions": 48,
+  "good": {
+    "v1": 0.958,
+    "v2": 0.917
+  },
+  "tool_called": {
+    "v1": 1.0,
+    "v2": 1.0
+  },
+  "cited_expected_source": {
+    "v1": 0.771,
+    "v2": 0.917
+  },
+  "answer_relevant": {
+    "v1": 1.0,
+    "v2": 1.0
+  },
+  "answer_correct": {
+    "v1": 0.979,
+    "v2": 0.938
+  },
+  "answer_grounded": {
+    "v1": 0.979,
+    "v2": 0.938
+  },
+  "answer_has_sources": {
+    "v1": 0.958,
+    "v2": 0.979
+  },
+  "answer_clear": {
+    "v1": 1.0,
+    "v2": 1.0
+  }
+}
